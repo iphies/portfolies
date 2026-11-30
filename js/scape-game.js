@@ -16,6 +16,7 @@
   if (!canvas) return;
 
   var startBtn = document.getElementById('scape-start-btn');
+  var shootBtn = document.getElementById('scape-shoot-btn');
   var muteBtn = document.getElementById('scape-mute-btn');
   var volumeSelect = document.getElementById('scape-volume-select');
   var dpadBtns = document.querySelectorAll('.scape-dpad-btn');
@@ -848,6 +849,28 @@
       dismissSplash();
       resetGame();
     });
+  }
+
+  // Shoot button -- mirrors the "f" keydown/held-repeat behavior above:
+  // a tap queues one shot attempt, and holding it down keeps re-queuing
+  // on an interval so it auto-fires at the same real-world rate as
+  // holding the F key, still gated by SHOOT_COOLDOWN in the game loop.
+  if (shootBtn) {
+    var shootHoldInterval = null;
+    var queueShot = function () {
+      if (state.phase === 'splash') { dismissSplash(); return; }
+      if (state.gameEnded) { if (canRestart()) resetGame(); return; }
+      state.shootQueued = true;
+    };
+    shootBtn.addEventListener('pointerdown', function (e) {
+      e.preventDefault();
+      queueShot();
+      clearInterval(shootHoldInterval);
+      shootHoldInterval = setInterval(queueShot, 80);
+    });
+    var stopShootHold = function () { clearInterval(shootHoldInterval); };
+    shootBtn.addEventListener('pointerup', stopShootHold);
+    shootBtn.addEventListener('pointerleave', stopShootHold);
   }
 
   if (muteBtn) {

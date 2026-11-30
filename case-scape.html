@@ -162,9 +162,12 @@
               <button class="scape-dpad-btn scape-dpad-right" data-dir="right" type="button" aria-label="Move right">&#9654;</button>
               <button class="scape-dpad-btn scape-dpad-down" data-dir="down" type="button" aria-label="Move down">&#9660;</button>
             </div>
-            <button id="scape-start-btn" class="scape-action-btn" type="button">Start</button>
+            <div class="scape-action-group">
+              <button id="scape-shoot-btn" class="scape-action-btn scape-shoot-btn" type="button" aria-label="Shoot flame">Shoot</button>
+              <button id="scape-start-btn" class="scape-action-btn" type="button">Start</button>
+            </div>
           </div>
-          <p class="scape-console-caption">Left/right to move, up to jump twice for a double jump, down to duck, F to shoot a blue flame at the sun creature. Arrow keys, WASD, or the pad. Five hits each &mdash; watch the health bars.</p>
+          <p class="scape-console-caption">Left/right to move, up to jump twice for a double jump, down to duck, F (or the Shoot button) to shoot a blue flame at the sun creature. Arrow keys, WASD, or the pad. Five hits each &mdash; watch the health bars.</p>
         </div>
       </div>
       <div class="case-end-cta">
@@ -202,5 +205,6 @@
   </script>
   <script src="js/scape-game.js"></script>
   <script src="js/nav.js"></script>
+  <script src="js/lightbox.js"></script>
 </body>
 </html>
