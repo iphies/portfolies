@@ -10,12 +10,13 @@
       var stored = localStorage.getItem('theme');
       var theme = stored || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
       document.documentElement.setAttribute('data-theme', theme);
+      try { var av = localStorage.getItem('archiveView'); if (av === 'v2' || av === 'v3') document.documentElement.classList.add('archive-' + av); } catch (e) {}
       if ('scrollRestoration' in history) {
         history.scrollRestoration = 'manual';
       }
     })();
   </script>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&family=Pixelify+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -49,7 +50,14 @@
   <main>
     <section class="page-intro">
       <h1>Archive</h1>
-      <p>A loose scrapbook of visuals, sketches, and moments that didn't make it into a full case study.</p>
+      <p>A loose scrapbook of visuals, sketches, hand-drawn illustrations and ideas that didn't make it into a full case study.</p>
+    </section>
+
+    <section class="wall-shelf" aria-label="Scrapbooks">
+      <div class="wall-shelf-inner">
+        <div class="wall-shelf-books" id="wall-shelf"></div>
+        <div class="wall-shelf-plank" aria-hidden="true"></div>
+      </div>
     </section>
 
     <section class="archive">
@@ -87,6 +95,7 @@
           <div class="archive-item"><img src="img/archive-12.png" alt="Archive piece"></div>
           <div class="archive-item"><img src="img/archive-21.png" alt="Archive piece"></div>
           <div class="archive-item"><img src="img/archive-08.png" alt="Archive piece"></div>
+          <div class="archive-item"><img src="img/archive-24.png" alt="Altogether Dental booking support popup"></div>
           <div class="archive-item"><img src="img/archive-16.png" alt="Archive piece"></div>
           <div class="archive-item"><img src="img/archive-19.png" alt="Archive piece"></div>
           <div class="archive-item"><img src="img/archive-06.png" alt="Archive piece"></div>
@@ -98,6 +107,7 @@
           <div class="archive-item" aria-hidden="true"><img src="img/archive-12.png" alt=""></div>
           <div class="archive-item" aria-hidden="true"><img src="img/archive-21.png" alt=""></div>
           <div class="archive-item" aria-hidden="true"><img src="img/archive-08.png" alt=""></div>
+          <div class="archive-item" aria-hidden="true"><img src="img/archive-24.png" alt=""></div>
           <div class="archive-item" aria-hidden="true"><img src="img/archive-16.png" alt=""></div>
           <div class="archive-item" aria-hidden="true"><img src="img/archive-19.png" alt=""></div>
           <div class="archive-item" aria-hidden="true"><img src="img/archive-06.png" alt=""></div>
@@ -107,6 +117,16 @@
         </div>
       </div>
     </section>
+
+    <section class="archive-shelf" aria-label="Archive as books">
+      <div class="shelf-grid" id="shelf-grid"></div>
+    </section>
+
+    <div class="archive-dock" role="group" aria-label="Archive view">
+      <button type="button" class="archive-dock-btn" data-view="v1">V1</button>
+      <button type="button" class="archive-dock-btn" data-view="v2">V2</button>
+      <button type="button" class="archive-dock-btn" data-view="v3">V3</button>
+    </div>
   </main>
 
   <footer class="site-footer">
@@ -127,6 +147,8 @@
     });
   </script>
   <script src="js/nav.js"></script>
+  <script src="js/theme-switch.js"></script>
   <script src="js/lightbox.js"></script>
+  <script src="js/archive-books.js"></script>
 </body>
 </html>

@@ -28,7 +28,7 @@
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   --hover-shadow: var(--shadow);
 
-  --font: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font: 'Lato', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 
 [data-theme="dark"] {
@@ -1521,4 +1521,1339 @@ html.lightbox-open {
 @keyframes lightbox-fade {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* ---------------------------------------------------------
+   Landing page -- a more serious, editorial hero
+--------------------------------------------------------- */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 24px;
+}
+
+.hero {
+  max-width: 880px;
+  padding: 120px 24px 72px;
+  text-align: left;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.hero-decor {
+  display: none;
+}
+
+.hero .hero-eyebrow {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero h1 {
+  max-width: 16ch;
+  font-size: clamp(32px, 4.5vw, 44px);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.hero p {
+  max-width: 560px;
+  font-size: 18px;
+}
+
+.hero-actions {
+  justify-content: flex-start;
+  margin-top: 12px;
+}
+
+.hero .pill-button,
+.work-promo .pill-button {
+  padding: 13px 22px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 700;
+}
+
+.hero .pill-button:hover,
+.work-promo .pill-button:hover {
+  opacity: 0.85;
+}
+
+.hero-secondary {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hero-secondary:hover,
+.hero-secondary:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.work-promo {
+  background: transparent;
+  padding-top: 24px;
+}
+
+.work-promo-intro {
+  text-align: left;
+  margin-bottom: 40px;
+}
+
+.work-promo-intro .section-divider {
+  display: none;
+}
+
+.work-promo-intro h2 {
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.work-promo-cta {
+  justify-content: flex-start;
+}
+
+/* Hero: square grid behind the hero only, brightest at the
+   top centre and fading out towards the bottom and sides */
+main {
+  overflow-x: clip;
+}
+
+.hero {
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -82px; /* reach up behind the header to the top of the page */
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--illust-stroke) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--illust-stroke) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 75% 100% at 50% 0%, #000 35%, transparent 100%);
+}
+
+/* Applied for a frame while switching light/dark mode, so colours and
+   sizes jump straight to the new look instead of animating/flickering */
+html.theme-switching,
+html.theme-switching *:not(.theme-toggle-thumb),
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* sCAPE game sections (case study demo + homepage side-project promo) sit in a perspective "tunnel" of the same
+   grid tiles as the hero -- a ceiling plane above, a floor plane below,
+   both fading out towards the vanishing point in the middle */
+#game-demo {
+  position: relative;
+  isolation: isolate;
+  padding: 56px 0;
+}
+
+#game-demo::before,
+.scape-promo::before,
+#game-demo::after,
+.scape-promo::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  width: 240vw;
+  height: 100%;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--illust-stroke) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--illust-stroke) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Ceiling */
+#game-demo::before,
+.scape-promo::before {
+  top: 0;
+  transform-origin: 50% 0;
+  transform: translateX(-50%) perspective(600px) rotateX(-62deg);
+  background-position: center top;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+
+/* Floor */
+#game-demo::after,
+.scape-promo::after {
+  bottom: 0;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) perspective(600px) rotateX(62deg);
+  background-position: center bottom;
+  -webkit-mask-image: linear-gradient(to top, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 45%, transparent 100%);
+}
+
+.scape-promo {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Photography: every tile uses one of two shapes (16:9 or 9:16); photos
+   shot in other ratios (e.g. 3:2) are zoomed to fill, like the about
+   page gallery, instead of leaving uneven tiles */
+.photo-item.is-landscape img,
+.photo-item.is-portrait img {
+  height: auto;
+  object-fit: cover;
+}
+
+.photo-item.is-landscape img { aspect-ratio: 16 / 9; }
+.photo-item.is-portrait img { aspect-ratio: 9 / 16; }
+
+/* ---------------------------------------------------------
+   Zoom images to fill their tiles. Many source images have
+   rounded corners or a thin light edge baked into the file,
+   which showed as pale corners/lines inside our own rounded
+   tiles. Zooming in slightly (like the about-page cat photo)
+   pushes those edges outside the tile.
+--------------------------------------------------------- */
+
+/* Images inside a clipping frame: just zoom */
+.photo-item img {
+  scale: 1.04;
+}
+
+/* Images that are the tile themselves: zoom, then clip back to
+   the original box with rounded corners. */
+.case-hero,
+.case-inline-img,
+.about-gallery img,
+.contact-banner {
+  scale: 1.04;
+  clip-path: inset(2% round 12px);
+}
+
+/* =========================================================
+   Archive V2 -- the archive as a shelf of pixel-art books
+   (archive page only, switched with the floating V1/V2 dock)
+========================================================= */
+:root {
+  --book-paper: #efe7d6;
+  --book-cream: #efe2c4;
+  --book-gold: #d6b05a;
+  --book-red: #a8343a;
+  --book-frame: #4f3470;
+  --book-ink: #2b2420;
+  --book-pixel: 'Pixelify Sans', 'Lato', sans-serif;
+}
+
+[data-theme="dark"] {
+  --book-paper: #3a332b;
+  --book-red: #e0767b;
+  --book-frame: #8a6bb0;
+  --book-ink: #ece3d0;
+}
+
+/* Which view shows */
+.archive-shelf { display: none; }
+html.archive-v2 .archive-shelf { display: block; }
+html.archive-v2 .archive { display: none; }
+
+/* Floating dock */
+.archive-dock {
+  position: fixed;
+  left: 50%;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 900;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--illust-stroke);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+}
+
+.archive-dock-btn {
+  min-width: 52px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.archive-dock-btn:hover {
+  color: var(--ink);
+}
+
+.archive-dock-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+/* Room so the dock never covers the footer on this page */
+body:has(.archive-dock) .site-footer {
+  padding-bottom: 96px;
+}
+
+/* The open book -- two lined notebook pages (light-blue rules, pink
+   margin line), with each picture taped on at two corners */
+:root {
+  --note-paper: #ffffff;
+  --note-rule: #cfe3f1;
+  --note-margin: #f0a6b4;
+  --note-ink: #2b2b2b;
+  --tape: rgba(196, 190, 176, 0.82);
+}
+
+[data-theme="dark"] {
+  --note-paper: #ecebe7;
+}
+
+.book-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 56px 16px;
+  background: rgba(17, 17, 17, 0.88);
+  backdrop-filter: blur(4px);
+  animation: lightbox-fade 0.2s ease;
+}
+
+.book-viewer[hidden] {
+  display: none;
+}
+
+.book-spread {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  height: min(80vh, 680px);
+  aspect-ratio: 1.42;
+  max-width: calc(100vw - 140px);
+}
+
+.book-spread.is-single {
+  grid-template-columns: 1fr;
+  aspect-ratio: 0.7;
+  height: auto;
+  width: min(100%, 420px);
+  max-width: none;
+}
+
+.book-page {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 64px 28px 28px 72px;
+  color: var(--note-ink);
+  background: var(--note-paper);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ruled lines, starting below a blank header strip */
+.book-page::before {
+  content: "";
+  position: absolute;
+  inset: 48px 0 0;
+  background: repeating-linear-gradient(to bottom,
+    transparent 0 29px, var(--note-rule) 29px 30px);
+  pointer-events: none;
+}
+
+/* pink margin line */
+.book-page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 54px;
+  width: 1.5px;
+  background: var(--note-margin);
+  pointer-events: none;
+}
+
+.book-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+.book-page--blank {
+  opacity: 0.6;
+}
+
+/* Taped-in picture */
+.book-page--image {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.taped {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  max-width: 100%;
+  aspect-ratio: 1200 / 1643;
+  rotate: -1.5deg;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.18);
+}
+
+.book-spread > .book-page:nth-child(2) .taped {
+  rotate: 1.5deg;
+}
+
+.taped img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.tape {
+  position: absolute;
+  width: 78px;
+  height: 24px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.12) 0 2px, transparent 2px 5px),
+    var(--tape);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+  /* torn, zig-zag ends */
+  clip-path: polygon(
+    0 10%, 4% 0, 96% 0, 100% 12%, 97% 30%, 100% 50%, 97% 70%, 100% 88%,
+    96% 100%, 4% 100%, 0 90%, 3% 70%, 0 50%, 3% 30%);
+}
+
+.tape--tl {
+  top: -6px;
+  left: -26px;
+  rotate: -42deg;
+}
+
+.tape--br {
+  right: -26px;
+  bottom: -6px;
+  rotate: -42deg;
+}
+
+.book-page--image figcaption {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 30px;
+  text-align: center;
+  color: var(--note-ink);
+}
+
+/* Title page */
+.book-page--title {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.book-page-ornament,
+.book-page-by,
+.book-page-meta {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+
+.book-page-heading {
+  margin: 0;
+  font-family: var(--font);
+  font-size: clamp(26px, 3.2vw, 38px);
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--note-ink);
+}
+
+.book-page-blurb {
+  max-width: 30ch;
+  margin: 6px 0;
+  font-size: 15px;
+  line-height: 30px;
+}
+
+.book-page-meta {
+  color: #c2566a;
+}
+
+.book-viewer-count {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  left: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2b2b2b;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.book-viewer-close,
+.book-viewer-nav {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: #2b2b2b;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.book-viewer-close {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  right: 16px;
+}
+
+.book-viewer-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+@media (max-width: 720px) {
+  .book-viewer {
+    flex-wrap: wrap;
+    align-content: center;
+  }
+
+  .book-viewer .book-spread {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .book-page {
+    padding: 56px 20px 20px 64px;
+  }
+
+  .book-page::after {
+    left: 46px;
+  }
+}
+
+/* Archive V2 bookcase -- the reference bookcase (uneven cubbies, plants,
+   cat on top) drawn only with black/white lines, aligned to the page's
+   "Archive" column. One colourful book per scrapbook, standing face-out,
+   so the books are the focus. */
+.archive-shelf {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 96px 24px 72px;
+}
+
+.bookcase {
+  position: relative;
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  aspect-ratio: 6 / 4.8;
+  gap: 2cqi;
+  padding: 2cqi;
+  border: 1.5px solid var(--ink);
+  outline: 1px solid var(--ink);
+  outline-offset: -1.2cqi;
+}
+
+/* Legs */
+.bookcase::before,
+.bookcase::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 4cqi;
+  height: 2.6cqi;
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+}
+
+.bookcase::before { left: 4cqi; }
+.bookcase::after { right: 4cqi; }
+
+.cubby {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6cqi;
+  min-width: 0;
+  min-height: 0;
+  padding: 1.4cqi 1cqi 0;
+  font: inherit;
+  color: var(--muted);
+  background: none;
+  border: 1.5px solid var(--ink);
+  /* the shelf board under each cubby */
+  border-bottom-width: 0.9cqi;
+  border-bottom-style: double;
+}
+
+.cubby--book {
+  cursor: pointer;
+}
+
+.cubby--book:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: -0.8cqi;
+}
+
+/* The standing book */
+.book-stand {
+  display: block;
+  flex: 0 0 auto;
+  height: 78%;
+  min-height: 0;
+  width: auto;
+  max-width: 100%;
+  overflow: visible;
+  transition: transform 0.2s ease;
+}
+
+.cubby--book:hover .book-stand,
+.cubby--book:focus-visible .book-stand {
+  transform: translateY(-0.8cqi) rotate(-3deg);
+}
+
+.book-stand .s-body { fill: var(--book); }
+.book-stand .s-edge { fill: color-mix(in srgb, var(--book) 75%, black); }
+.book-stand .s-band { fill: #d2b98c; }
+.book-stand .s-frame { fill: none; stroke: #e6dcc4; stroke-width: 1.5; }
+.book-stand .s-pages { fill: #efe6d4; }
+.book-stand .s-page-lines line { stroke: #d6c6a4; stroke-width: 1; }
+
+/* Leaning books rest against the cubby wall: each book is moved to that
+   wall and pivots on its bottom corner, with a gap equal to how far the
+   top swings over (about 0.26x the book height for 16deg, 0.37x for
+   24deg; the book is ~21.7cqi tall, minus the 1cqi cubby padding), so
+   its top corner touches the wall. */
+.cubby--lean-left .book-stand {
+  align-self: flex-start;
+  margin-left: 3.5cqi;
+  rotate: -16deg;
+  transform-origin: bottom left;
+}
+
+.cubby--lean-right .book-stand {
+  align-self: flex-end;
+  margin-right: 5.7cqi;
+  rotate: 24deg;
+  transform-origin: bottom right;
+}
+
+/* no hover tilt on leaning books, so they stay against the wall */
+.cubby--lean-left:hover .book-stand,
+.cubby--lean-right:hover .book-stand,
+.cubby--lean-left:focus-visible .book-stand,
+.cubby--lean-right:focus-visible .book-stand {
+  transform: translateY(-0.8cqi);
+}
+
+/* Line-art decorations */
+.cubby--decor svg {
+  display: block;
+  height: 80%;
+  max-width: 100%;
+}
+
+.bookcase svg:not(.book-stand) :is(path, rect, ellipse, circle) {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.bookcase-cat {
+  position: absolute;
+  right: 6%;
+  bottom: 100%;
+  width: 24cqi;
+  pointer-events: none;
+}
+
+.bookcase-plant {
+  position: absolute;
+  z-index: 1;
+  left: -3cqi;
+  bottom: calc(100% - 10.4cqi);
+  width: 9cqi;
+  pointer-events: none;
+}
+
+
+/* Archive V2: the bookcase stands on a perspective grid floor (same
+   tiles as the homepage game floor) with a soft contact shadow; the bookcase itself is flat (2D) */
+.archive-shelf {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 80px;
+  container-type: inline-size;
+}
+
+.archive-shelf::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: 0;
+  width: 260vw;
+  height: 560px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--illust-stroke) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--illust-stroke) 1px, transparent 1px);
+  background-size: 72px 72px;
+  background-position: center bottom;
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) perspective(700px) rotateX(70deg);
+  -webkit-mask-image: linear-gradient(to top, #000 40%, transparent 92%);
+  mask-image: linear-gradient(to top, #000 40%, transparent 92%);
+}
+
+.bookcase {
+  background: var(--bg);
+}
+
+.bookcase-shadow {
+  position: absolute;
+  z-index: -1;
+  top: 100%;
+  left: -2cqi;
+  right: -2cqi;
+  height: 4cqi;
+  margin-top: -1.5cqi;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.22), transparent);
+}
+
+[data-theme="dark"] .bookcase-shadow {
+  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.6), transparent);
+}
+
+/* Archive V2: a more realistic feel -- books cast soft shadows onto the
+   back wall and shelf (light from the top-left), cubbies get a little
+   ambient shading in their corners, and books slide up out of the shelf
+   with a gentle spring when hovered, settling back when pressed. */
+.cubby {
+  box-shadow:
+    inset 0 1.6cqi 1.6cqi -1.4cqi rgba(0, 0, 0, 0.16),
+    inset 1.2cqi 0 1.4cqi -1.3cqi rgba(0, 0, 0, 0.08),
+    inset -1.2cqi 0 1.4cqi -1.3cqi rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .cubby {
+  box-shadow:
+    inset 0 1.6cqi 1.6cqi -1.4cqi rgba(0, 0, 0, 0.55),
+    inset 1.2cqi 0 1.4cqi -1.3cqi rgba(0, 0, 0, 0.3),
+    inset -1.2cqi 0 1.4cqi -1.3cqi rgba(0, 0, 0, 0.3);
+}
+
+.book-stand {
+  filter:
+    drop-shadow(0.5cqi 0.3cqi 0.5cqi rgba(0, 0, 0, 0.22))
+    drop-shadow(0 0.2cqi 0.15cqi rgba(0, 0, 0, 0.18));
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
+    filter 0.35s ease;
+}
+
+[data-theme="dark"] .book-stand {
+  filter:
+    drop-shadow(0.5cqi 0.3cqi 0.6cqi rgba(0, 0, 0, 0.6))
+    drop-shadow(0 0.2cqi 0.15cqi rgba(0, 0, 0, 0.5));
+}
+
+.cubby--book:hover .book-stand,
+.cubby--book:focus-visible .book-stand,
+.cubby--lean-left:hover .book-stand,
+.cubby--lean-right:hover .book-stand,
+.cubby--lean-left:focus-visible .book-stand,
+.cubby--lean-right:focus-visible .book-stand {
+  transform: translateY(-1.4cqi);
+  filter:
+    drop-shadow(0.9cqi 0.9cqi 0.9cqi rgba(0, 0, 0, 0.26))
+    drop-shadow(0 0.2cqi 0.15cqi rgba(0, 0, 0, 0.12));
+}
+
+.cubby--book:active .book-stand {
+  transform: translateY(-0.4cqi);
+  transition-duration: 0.1s;
+}
+
+.book-stand .s-band { fill: var(--band, #cdb383); }
+
+/* Next to the sCAPE book: a white framed photo and two woven line-art
+   spheres, like a styled shelf. The nook overlays the cubby; only the
+   frame takes clicks (it opens a small photo preview). */
+.shelf-nook {
+  position: relative;
+  pointer-events: none;
+}
+
+.shelf-frame {
+  position: absolute;
+  right: 1.2cqi;
+  bottom: 0.9cqi;
+  width: 11cqi;
+  aspect-ratio: 4 / 3;
+  padding: 1.1cqi;
+  background: #fbfaf7;
+  border: 0.55cqi solid #fff;
+  border-radius: 0.3cqi;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.12),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.06),
+    0.5cqi 0.5cqi 0.9cqi rgba(0, 0, 0, 0.22);
+  cursor: zoom-in;
+  pointer-events: auto;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.shelf-frame:hover,
+.shelf-frame:focus-visible {
+  transform: translateY(-0.8cqi);
+}
+
+.shelf-frame:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.shelf-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="dark"] .shelf-frame {
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0.5cqi 0.5cqi 1cqi rgba(0, 0, 0, 0.6);
+}
+
+.shelf-spheres {
+  position: absolute;
+  right: 10.4cqi;
+  bottom: 0.9cqi;
+  width: 10.5cqi;
+  z-index: 1;
+}
+
+/* Small photo preview */
+.photo-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: rgba(17, 17, 17, 0.6);
+  backdrop-filter: blur(4px);
+  animation: lightbox-fade 0.2s ease;
+}
+
+.photo-pop[hidden] {
+  display: none;
+}
+
+.photo-pop-card {
+  position: relative;
+  width: min(560px, 100%);
+  margin: 0;
+  padding: 12px;
+  border-radius: 16px;
+  background: var(--surface, var(--bg));
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+.photo-pop-card img {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+}
+
+.photo-pop-card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  padding: 12px 4px 2px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.photo-pop-card figcaption a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.photo-pop-card figcaption a:hover {
+  text-decoration: underline;
+}
+
+.photo-pop-close {
+  position: absolute;
+  top: -14px;
+  right: -14px;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* The AK-47 | Dreamer skin, standing on the floor and leaning against the
+   left side of the bookcase */
+.bookcase-ak {
+  position: absolute;
+  bottom: -2.6cqi;
+  right: calc(100% + 0.8cqi);
+  height: 54cqi;
+  rotate: 1.5deg;
+  transform-origin: bottom right;
+  outline: none;
+}
+
+.bookcase-ak img {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0.6cqi 0.4cqi 0.6cqi rgba(0, 0, 0, 0.3));
+}
+
+[data-theme="dark"] .bookcase-ak img {
+  filter: drop-shadow(0.6cqi 0.4cqi 0.8cqi rgba(0, 0, 0, 0.7));
+}
+
+/* not enough room beside the bookcase on narrow screens */
+@media (max-width: 940px) {
+  .bookcase-ak { display: none; }
+}
+
+/* Tooltip for the AK-47: appears beside the barrel on hover or focus */
+.ak-tip {
+  position: absolute;
+  bottom: calc(100% + 12px);
+  right: -24px;
+  rotate: -1.5deg;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: max-content;
+  max-width: 220px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  translate: 0 6px;
+  pointer-events: none;
+  transition: opacity 0.18s ease, translate 0.18s ease;
+}
+
+.ak-tip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  right: 30px;
+  border: 6px solid transparent;
+  border-top-color: var(--ink);
+}
+
+.ak-tip strong {
+  font-weight: 900;
+}
+
+.ak-tip em {
+  margin-top: 4px;
+  font-style: normal;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.bookcase-ak:hover .ak-tip,
+.bookcase-ak:focus-visible .ak-tip {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.bookcase-ak:focus-visible img {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Archive V3: the V1 images with one wall shelf of books above them */
+.wall-shelf { display: none; }
+html.archive-v3 .wall-shelf { display: block; }
+
+.wall-shelf {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px 24px 64px;
+}
+
+.wall-shelf-inner {
+  position: relative;
+  width: min(460px, 100%);
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.wall-shelf-books {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.4cqi;
+  height: 34cqi;
+}
+
+.wall-book {
+  display: block;
+  margin-bottom: -0.8cqi;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.wall-book .book-stand {
+  height: 100%;
+}
+
+.wall-book:hover .book-stand,
+.wall-book:focus-visible .book-stand {
+  transform: translateY(-2.4cqi);
+  filter:
+    drop-shadow(0.9cqi 0.9cqi 0.9cqi rgba(0, 0, 0, 0.26))
+    drop-shadow(0 0.2cqi 0.15cqi rgba(0, 0, 0, 0.12));
+}
+
+.wall-book:active .book-stand {
+  transform: translateY(-0.8cqi);
+  transition-duration: 0.1s;
+}
+
+.wall-book:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* the plank: line-drawn like the tiles, with two brackets under it */
+.wall-shelf-plank {
+  position: relative;
+  height: 3.2cqi;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--bg);
+  box-shadow: 0 1.6cqi 2cqi -1cqi rgba(0, 0, 0, 0.25);
+}
+
+.wall-shelf-plank::before,
+.wall-shelf-plank::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  width: 2cqi;
+  height: 4.5cqi;
+  border: 1.5px solid var(--ink);
+  border-top: 0;
+  border-radius: 0 0 2px 2px;
+}
+
+.wall-shelf-plank::before { left: 16%; }
+.wall-shelf-plank::after { right: 16%; }
+
+/* Opened book: two pictures side by side like an open photo book, each
+   filling its page, joined at the spine with a soft fold shadow. */
+.book-spread {
+  position: relative;
+  gap: 0;
+  aspect-ratio: 2400 / 1643;
+  filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45));
+}
+
+.book-spread > .book-page {
+  box-shadow: none;
+}
+
+.book-spread:not(.is-single) > .book-page:nth-child(1) {
+  border-radius: 12px 0 0 12px;
+}
+
+.book-spread:not(.is-single) > .book-page:nth-child(2) {
+  border-radius: 0 12px 12px 0;
+}
+
+.book-page--photo {
+  padding: 0;
+  background: #fff;
+}
+
+.book-page--photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  scale: 1.04;
+}
+
+/* fold shading toward the spine, instead of the notebook lines */
+.book-page--photo::before {
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to left,
+    rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.1) 3%, transparent 10%);
+}
+
+.book-spread > .book-page--photo:nth-child(2)::before {
+  background: linear-gradient(to right,
+    rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.1) 3%, transparent 10%);
+}
+
+.book-page--photo::after {
+  content: none;
+}
+
+.book-spread.is-single > .book-page--photo::before {
+  content: none;
+}
+
+/* the spine: a thin crease down the middle of the spread */
+.book-spread:not(.is-single)::after {
+  content: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 3;
+  width: 2px;
+  translate: -50% 0;
+  background: rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.book-viewer-count {
+  white-space: nowrap;
+}
+
+/* UI books (casino, brands, web pages): white pages, each screen centred
+   with breathing room instead of filling the page */
+.book-spread.is-centered .book-page--photo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7%;
+  background: #fff;
+}
+
+.book-spread.is-centered .book-page--photo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  scale: 1;
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.book-spread.is-centered .book-page--photo::before {
+  background: linear-gradient(to left,
+    rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.05) 3%, transparent 10%);
+}
+
+.book-spread.is-centered > .book-page--photo:nth-child(2)::before {
+  background: linear-gradient(to right,
+    rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0.05) 3%, transparent 10%);
+}
+
+.book-spread.is-centered .book-page--blank {
+  opacity: 1;
+  background: #fff;
+}
+
+.book-spread.is-centered .book-page--blank::before,
+.book-spread.is-centered .book-page--blank::after {
+  content: none;
+}
+
+/* A soft fold shadow at the spine instead of a hard line */
+.book-spread .book-page--photo::before,
+.book-spread .book-page--blank::before {
+  content: "";
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to left,
+    rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.08) 4%, rgba(0, 0, 0, 0.02) 9%, transparent 14%);
+}
+
+.book-spread > .book-page:nth-child(2)::before {
+  background: linear-gradient(to right,
+    rgba(0, 0, 0, 0.22), rgba(0, 0, 0, 0.08) 4%, rgba(0, 0, 0, 0.02) 9%, transparent 14%);
+}
+
+.book-spread.is-single > .book-page--photo::before {
+  content: none;
+}
+
+/* Some pictures (Kuttos, Valchev) fill their whole page even in UI books */
+.book-spread.is-centered .book-page--photo.is-full {
+  padding: 0;
+}
+
+.book-spread.is-centered .book-page--photo.is-full img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
+  scale: 1.04;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Real-paper look for every book except sCAPE: warm off-white pages that
+   curve down into the spine, a stack of page edges on the outside, and
+   pictures printed onto the paper. */
+.book-spread.is-centered {
+  --paper: #f5f3ee;
+  --paper-shade: #ddd8cd;
+  --paper-edge: #e4e0d7;
+}
+
+.book-spread.is-centered > .book-page {
+  background-color: var(--paper);
+  border-radius: 12px 0 0 12px;
+}
+
+.book-spread.is-centered:not(.is-single) > .book-page:nth-child(1) {
+  border-radius: 12px 0 0 12px;
+  background-image: linear-gradient(to right,
+    #ebe8e1 0%, var(--paper) 14%, #f8f6f2 55%, #eeebe4 82%, var(--paper-shade) 100%);
+}
+
+.book-spread.is-centered:not(.is-single) > .book-page:nth-child(2) {
+  border-radius: 0 12px 12px 0;
+  background-image: linear-gradient(to left,
+    #ebe8e1 0%, var(--paper) 14%, #f8f6f2 55%, #eeebe4 82%, var(--paper-shade) 100%);
+}
+
+.book-spread.is-centered.is-single > .book-page {
+  border-radius: 12px;
+  background-image: linear-gradient(to left, #ebe8e1, var(--paper) 14%, #f8f6f2 60%, #e6e2d9);
+}
+
+/* deeper, softer fold into the spine */
+.book-spread.is-centered .book-page::before {
+  content: "";
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(to left,
+    rgba(60, 50, 35, 0.28), rgba(60, 50, 35, 0.1) 5%, rgba(60, 50, 35, 0.03) 12%, transparent 20%);
+}
+
+.book-spread.is-centered > .book-page:nth-child(2)::before {
+  background: linear-gradient(to right,
+    rgba(60, 50, 35, 0.28), rgba(60, 50, 35, 0.1) 5%, rgba(60, 50, 35, 0.03) 12%, transparent 20%);
+}
+
+.book-spread.is-centered.is-single > .book-page::before {
+  content: none;
+}
+
+.book-spread.is-centered .book-page::after {
+  content: none;
+}
+
+/* pictures look printed on the page */
+.book-spread.is-centered .book-page--photo img {
+  border-radius: 4px;
+  box-shadow: none;
+  mix-blend-mode: multiply;
+}
+
+.book-spread.is-centered .book-page--photo {
+  background-color: var(--paper);
+}
+
+/* Book viewer buttons: icons drawn as SVG and centred in the circle */
+.book-viewer-close,
+.book-viewer-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.book-viewer-close svg,
+.book-viewer-nav svg {
+  display: block;
+}
+
+/* While a full-screen viewer is open, drop the space kept for the scrollbar
+   so the viewer spans the whole window and the book and arrows sit dead
+   centre (the page behind is hidden by the backdrop anyway). */
+html.lightbox-open {
+  scrollbar-gutter: auto;
 }
