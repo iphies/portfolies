@@ -2857,3 +2857,26 @@ html.archive-v3 .wall-shelf { display: block; }
 html.lightbox-open {
   scrollbar-gutter: auto;
 }
+
+/* Hero: photo pill inline in the greeting */
+.hero h1 .hero-me {
+  display: inline-block;
+  position: relative;
+  width: 2.2em;
+  height: 1.2em;
+  margin: 0 0.06em;
+  vertical-align: -0.16em;
+  border-radius: 0.18em;
+  overflow: hidden;
+  background: var(--border, #ddd);
+}
+
+.hero h1 .hero-me img {
+  display: block;
+  position: absolute;
+  width: 100%;
+  height: auto;
+  left: 0;
+  bottom: 0;
+}
+.hero h1:has(.hero-me) { max-width: 18ch; }

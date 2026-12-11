@@ -64,7 +64,7 @@
       emblem: 'killa',
       layout: 'centered',
       blurb: 'Hand-drawn illustrations of game and anime characters.',
-      color: '#c4b273', band: '#f4f4f4', spine: 'pages', lean: 'right',
+      color: '#c4b273', band: '#f4f4f4', spine: 'spine', lean: 'right',
       pieces: [
         ['archive-13.png', 'Hand-drawn Escape from Tarkov Killa illustration'],
         ['archive-14.png', 'Hand-drawn Escape from Tarkov character with a knife'],
